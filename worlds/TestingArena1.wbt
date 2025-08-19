@@ -1,0 +1,1887 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/RectangleArena.proto"
+
+WorldInfo {
+}
+Viewpoint {
+  orientation 0.17821791868097658 0.5113749930014212 -0.8406747230610762 1.0332753350878534
+  position -12.989644944348493 15.79892727114186 11.50294393165342
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+RectangleArena {
+  floorSize 20 20
+  floorAppearance PBRAppearance {
+    roughness 1
+    metalness 0
+  }
+  wallHeight 0.5
+  wallAppearance PBRAppearance {
+    roughness 1
+    metalness 0
+  }
+}
+Solid {
+  translation 4.34 4.32294e-06 -0.33
+  rotation -2.3463999999870816e-06 -2.3463999999870816e-06 0.9999999999944944 -1.5707953071795862
+  children [
+    DEF RAMP Group {
+      children [
+        Pose {
+          translation -1.97253 0 0.447128
+          rotation 0 -1 0 0.1745
+          children [
+            Shape {
+              appearance DEF APPEARANCE PBRAppearance {
+                baseColor 0.5 0.5 0.5
+                roughness 0.3
+                metalness 0
+              }
+              geometry Box {
+                size 2 2 0.1
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 0 0.62
+          children [
+            Shape {
+              appearance USE APPEARANCE
+              geometry Box {
+                size 2 2 0.1
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 1.96268 0 0.448864
+          rotation 0 -1 0 -0.1745
+          children [
+            Shape {
+              appearance USE APPEARANCE
+              geometry Box {
+                size 2 2 0.1
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+  name "ramp 10 degrees"
+  model "ramp 30 degrees"
+  boundingObject USE RAMP
+}
+Solid {
+  translation 7.02 -0.0200019 -0.07
+  rotation 0 0 1 1.5708
+  children [
+    DEF RAMP Group {
+      children [
+        Pose {
+          translation -1.88147 0 0.442159
+          rotation 0 -1 0 0.4363
+          children [
+            Shape {
+              appearance DEF APPEARANCE PBRAppearance {
+                baseColor 0.5 0.5 0.5
+                roughness 0.3
+                metalness 0
+              }
+              geometry Box {
+                size 2 2 0.1
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 0 0.8634
+          children [
+            Shape {
+              appearance USE APPEARANCE
+              geometry Box {
+                size 2 2 0.1
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 1.88147 0 0.442159
+          rotation 0 -1 0 -0.4363
+          children [
+            Shape {
+              appearance USE APPEARANCE
+              geometry Box {
+                size 2 2 0.1
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+  name "ramp 25 degrees"
+  model "ramp 30 degrees"
+  boundingObject USE RAMP
+}
+Solid {
+  translation -1.8 9.49 0.97
+  rotation 0 0 1 -1.5707953071795862
+  children [
+    DEF wall Shape {
+      appearance PBRAppearance {
+        baseColor 1 0 0
+        roughness 1
+        metalness 0
+      }
+      geometry Box {
+        size 0.5 3 2
+      }
+    }
+  ]
+  name "wall"
+  boundingObject USE wall
+}
+Solid {
+  translation 1.62 -4.3 -1.21176e-05
+  rotation -0.5773509358554485 0.5773489358556708 0.5773509358554485 -2.094395307179586
+  children [
+    DEF side_slope Shape {
+      appearance PBRAppearance {
+        baseColor 0 0 1
+        roughness 1
+        metalness 0
+      }
+      geometry Mesh {
+        url [
+          "../side_slope.obj"
+        ]
+      }
+    }
+  ]
+  name "side slope"
+  boundingObject USE side_slope
+}
+DEF SPIDER_ROBOT Robot {
+  translation 4.3 6 0.00998953
+  rotation 1 9.58979e-09 -9.58985e-09 1.57079
+  children [
+    Receiver {
+      name "save_signal_receiver"
+      channel 1
+    }
+    Emitter {
+      name "sensor_request_emitter"
+      channel 4
+    }
+    GPS {
+    }
+    Receiver {
+      name "sensor_data_receiver"
+      channel 3
+    }
+    Compass {
+    }
+    DistanceSensor {
+      translation -0.158489 0.02 -0.121094
+      rotation 0 1 0 2.6176
+      name "ir_1_2"
+      lookupTable [
+        0 1000 0
+        2 0 0
+      ]
+      type "infra-red"
+    }
+    DistanceSensor {
+      translation -0.158489 0.02 -0.121094
+      rotation 0.2581979301700487 -0.9636077393910888 0.0692383812743937 -2.635855307179586
+      name "ir_1_3"
+      lookupTable [
+        0 1000 0
+        2 0 0
+      ]
+      type "infra-red"
+    }
+    DistanceSensor {
+      translation -0.158489 0.02 -0.121094
+      rotation 0.2581979301700487 0.9636077393910888 0.0692383812743937 2.63585
+      name "ir_1_1"
+      lookupTable [
+        0 1000 0
+        2 0 0
+      ]
+      type "infra-red"
+    }
+    DistanceSensor {
+      translation -0.0522147 0.02 -0.207038
+      rotation 0 1 0 2.094
+      name "ir_2_2"
+      lookupTable [
+        0 1000 0
+        2 0 0
+      ]
+      type "infra-red"
+    }
+    DistanceSensor {
+      translation -0.0522147 0.02 -0.207038
+      rotation 0.25597415621173214 -0.9553095829907475 0.14785409022998214 -2.1331453071795865
+      name "ir_2_3"
+      lookupTable [
+        0 1000 0
+        2 0 0
+      ]
+      type "infra-red"
+    }
+    DistanceSensor {
+      translation -0.0522147 0.02 -0.207038
+      rotation 0.25597415621173214 0.9553095829907475 0.14785409022998214 2.13314
+      name "ir_2_1"
+      lookupTable [
+        0 1000 0
+        2 0 0
+      ]
+      type "infra-red"
+    }
+    DistanceSensor {
+      translation -0.00221075 0.02 -0.217018
+      rotation 0 1 0 1.5704
+      name "ir_3_2"
+      lookupTable [
+        0 1000 0
+        2 0 0
+      ]
+      type "infra-red"
+    }
+    DistanceSensor {
+      translation -0.00221075 0.02 -0.217018
+      rotation 0.2505569312615945 -0.9350897434651773 0.25065593123443464 -1.6374653071795864
+      name "ir_3_3"
+      lookupTable [
+        0 1000 0
+        2 0 0
+      ]
+      type "infra-red"
+    }
+    DistanceSensor {
+      translation -0.00221075 0.02 -0.217018
+      rotation 0.2505569312615945 0.9350897434651773 0.25065593123443464 1.63746
+      name "ir_3_1"
+      lookupTable [
+        0 1000 0
+        2 0 0
+      ]
+      type "infra-red"
+    }
+    DistanceSensor {
+      translation 0.0460841 0.02 -0.200661
+      rotation 0 1 0 1
+      name "ir_4_2"
+      lookupTable [
+        0 1000 0
+        2 0 0
+      ]
+      type "infra-red"
+    }
+    DistanceSensor {
+      translation 0.0460841 0.02 -0.200661
+      rotation 0.23389709975935633 -0.8729163723072049 0.4281461826084532 -1.1184053071795859
+      name "ir_4_3"
+      lookupTable [
+        0 1000 0
+        2 0 0
+      ]
+      type "infra-red"
+    }
+    DistanceSensor {
+      translation 0.0460841 0.02 -0.200661
+      rotation 0.23389709975935633 0.8729163723072049 0.4281461826084532 1.1184
+      name "ir_4_1"
+      lookupTable [
+        0 1000 0
+        2 0 0
+      ]
+      type "infra-red"
+    }
+    DistanceSensor {
+      translation 0.142761 0.02 -0.122352
+      rotation 3.60204e-07 -1 1.23533e-07 -0.4763953071795859
+      name "ir_5_2"
+      lookupTable [
+        0 1000 0
+        2 0 0
+      ]
+      type "infra-red"
+    }
+    DistanceSensor {
+      translation 0.142761 0.02 -0.122352
+      rotation 0.1770810561282402 -0.6608742094730357 0.7293062311634922 -0.7041853071795865
+      name "ir_5_3"
+      lookupTable [
+        0 1000 0
+        2 0 0
+      ]
+      type "infra-red"
+    }
+    DistanceSensor {
+      translation 0.142761 0.02 -0.122352
+      rotation 0.17708093909992761 0.6608747727179352 0.7293057491837737 0.704187
+      name "ir_5_1"
+      lookupTable [
+        0 1000 0
+        2 0 0
+      ]
+      type "infra-red"
+    }
+    Gyro {
+      name "gyro_body"
+    }
+    Accelerometer {
+      translation 0 0.03 0
+      name "accel_body"
+      physics Physics {
+      }
+    }
+    DEF LEG1 Solid {
+      translation 0.0832355 0.032 -0.161833
+      rotation 0 -1 0 -0.9162996938995747
+      children [
+        DEF FIRST_BLOCK Shape {
+          appearance PBRAppearance {
+            metalness 0
+          }
+          geometry Box {
+            size 0.065 0.0475 0.029
+          }
+        }
+        HingeJoint {
+          jointParameters HingeJointParameters {
+            axis 0 1 0
+            anchor 0.018 0 0
+            minStop -2
+            maxStop 2
+          }
+          device [
+            PositionSensor {
+              name "leg1_joint_sensor"
+            }
+            RotationalMotor {
+              name "leg1_joint_motor"
+              minPosition -2
+              maxPosition 2
+            }
+          ]
+          endPoint Solid {
+            translation 0.0580000499381292 -9.097916145582218e-06 -6.712314876144987e-08
+            rotation -2.7832635384408076e-05 0.6523420087151071 -0.7579247343179161 2.5574490967901226e-06
+            children [
+              Shape {
+                appearance PBRAppearance {
+                  baseColor 0 1 1
+                  metalness 0
+                }
+                geometry Box {
+                  size 0.088 0.037 0.037
+                }
+              }
+              HingeJoint {
+                jointParameters HingeJointParameters {
+                  axis 0 0 1
+                  anchor 0.035 0 0
+                  minStop -3
+                  maxStop 3
+                }
+                device [
+                  RotationalMotor {
+                    name "leg1_joint2_motor"
+                    minPosition -3
+                    maxPosition 3
+                  }
+                  PositionSensor {
+                    name "leg1_joint2_sensor"
+                  }
+                ]
+                endPoint Solid {
+                  translation 0.08543700000011398 5.740819542729772e-05 -1.0160634942061432e-05
+                  rotation 0.05356181053737488 0.043830624609141174 -0.9976021295077165 3.925765710278011e-05
+                  children [
+                    HingeJoint {
+                      jointParameters HingeJointParameters {
+                        minStop -2
+                        maxStop 2
+                      }
+                      device [
+                        PositionSensor {
+                          name "leg1_joint3_sensor"
+                        }
+                        RotationalMotor {
+                          name "leg1_joint3_motor"
+                          minPosition -2
+                          maxPosition 2
+                        }
+                      ]
+                      endPoint Solid {
+                        translation 0.08999999999994579 -5.57889000037617e-06 -1.139009815729393e-07
+                        rotation 0.5773469352164147 -0.577351937122506 -0.5773519352155172 2.094395305272208
+                        children [
+                          HingeJoint {
+                            jointParameters HingeJointParameters {
+                              axis 0 1 0
+                              anchor 0 0.13 -0.04
+                              minStop -3
+                              maxStop 3
+                            }
+                            device [
+                              PositionSensor {
+                                name "leg1_joint4_sensor"
+                              }
+                              RotationalMotor {
+                                name "leg1_joint4_motor"
+                                minPosition -3
+                                maxPosition 3
+                              }
+                            ]
+                            endPoint Solid {
+                              translation 4.3470663180222857e-10 1.0441647546599597e-13 -0.19000000000000095
+                              rotation 0 1 0 0
+                              children [
+                                DEF FSR_LEG_1 TouchSensor {
+                                  translation 0 0 -0.11
+                                  name "fsr_leg_1"
+                                  boundingObject Shape {
+                                    appearance PBRAppearance {
+                                    }
+                                    geometry Box {
+                                      size 0.04 0.02 0.093
+                                    }
+                                  }
+                                  physics Physics {
+                                  }
+                                }
+                                Transform {
+                                  translation -0.02 -0.035 0.154
+                                  rotation 0 1 0 1.5708
+                                  scale 0.001 0.001 0.001
+                                  children [
+                                    CadShape {
+                                      url [
+                                        "../protos/LEG SIMP.obj"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                              name "FirstLegFourthHinge"
+                              boundingObject Box {
+                                size 0.04 0.02 0.31
+                              }
+                              physics Physics {
+                              }
+                            }
+                          }
+                          DEF THIRDHINGE Shape {
+                            appearance PBRAppearance {
+                              baseColor 0 1 1
+                              metalness 0
+                            }
+                            geometry Cylinder {
+                              height 0.08
+                              radius 0.023
+                            }
+                          }
+                        ]
+                        name "FirstLegThirdHinge"
+                        boundingObject USE THIRDHINGE
+                        physics Physics {
+                        }
+                      }
+                    }
+                    DEF ThirdSegment Shape {
+                      appearance PBRAppearance {
+                        metalness 0
+                      }
+                      geometry Box {
+                        size 0.122 0.0299 0.0289
+                      }
+                    }
+                  ]
+                  name "FirstLegSecondHinge"
+                  boundingObject USE ThirdSegment
+                  physics Physics {
+                  }
+                }
+              }
+            ]
+            name "FirstLegFirstHinge"
+            boundingObject DEF FirstJoint Shape {
+              appearance PBRAppearance {
+                baseColor 0 1 1
+                metalness 0
+              }
+              geometry Box {
+                size 0.088 0.037 0.037
+              }
+            }
+            physics Physics {
+            }
+          }
+        }
+      ]
+      name "FirstLeg"
+      boundingObject USE FIRST_BLOCK
+      physics Physics {
+      }
+    }
+    DEF LEG2 Solid {
+      translation 0.152412 0.032 -0.057
+      rotation 0 -1 0 -0.2617996938995747
+      children [
+        DEF FIRST_BLOCK Shape {
+          appearance PBRAppearance {
+            metalness 0
+          }
+          geometry Box {
+            size 0.065 0.0475 0.029
+          }
+        }
+        HingeJoint {
+          jointParameters HingeJointParameters {
+            axis 0 1 0
+            anchor 0.018 0 0
+            minStop -2
+            maxStop 2
+          }
+          device [
+            PositionSensor {
+              name "leg2_joint_sensor"
+            }
+            RotationalMotor {
+              name "leg2_joint_motor"
+              minPosition -2
+              maxPosition 2
+            }
+          ]
+          endPoint Solid {
+            translation 0.058000049938128836 -9.097916145581953e-06 -6.67832360189656e-08
+            rotation -2.7926093189550874e-05 0.649270310731966 -0.760557731419614 2.5496230807290116e-06
+            children [
+              Shape {
+                appearance PBRAppearance {
+                  baseColor 0 1 1
+                  metalness 0
+                }
+                geometry Box {
+                  size 0.088 0.037 0.037
+                }
+              }
+              HingeJoint {
+                jointParameters HingeJointParameters {
+                  axis 0 0 1
+                  anchor 0.035 0 0
+                  minStop -3
+                  maxStop 3
+                }
+                device [
+                  RotationalMotor {
+                    name "leg2_joint2_motor"
+                    minPosition -3
+                    maxPosition 3
+                  }
+                  PositionSensor {
+                    name "leg2_joint2_sensor"
+                  }
+                ]
+                endPoint Solid {
+                  translation 0.08552166168381678 -0.0038653742564423357 -1.122549216295254e-05
+                  rotation 0.05338384480850937 0.9977822114348626 -0.039759573156867414 0.0005987837952131696
+                  children [
+                    HingeJoint {
+                      jointParameters HingeJointParameters {
+                        minStop -2
+                        maxStop 2
+                      }
+                      device [
+                        PositionSensor {
+                          name "leg2_joint3_sensor"
+                        }
+                        RotationalMotor {
+                          name "leg2_joint3_motor"
+                          minPosition -2
+                          maxPosition 2
+                        }
+                      ]
+                      endPoint Solid {
+                        translation 0.08999999999995084 4.629635093561097e-16 -1.1215799999999921e-07
+                        rotation 0.5773499367412611 -0.5773499340858828 -0.5773509367411542 2.0944000026547505
+                        children [
+                          HingeJoint {
+                            jointParameters HingeJointParameters {
+                              axis 0 1 0
+                              anchor 0 0.13 -0.04
+                              minStop -3
+                              maxStop 3
+                            }
+                            device [
+                              PositionSensor {
+                                name "leg2_joint4_sensor"
+                              }
+                              RotationalMotor {
+                                name "leg2_joint4_motor"
+                                minPosition -3
+                                maxPosition 3
+                              }
+                            ]
+                            endPoint Solid {
+                              translation 4.874498547857709e-10 0.0022844300000970374 -0.18400000000000039
+                              rotation 0 1 0 0
+                              children [
+                                DEF FSR_LEG_2 TouchSensor {
+                                  translation 0 0 -0.11
+                                  name "fsr_leg_2"
+                                  boundingObject Shape {
+                                    appearance PBRAppearance {
+                                    }
+                                    geometry Box {
+                                      size 0.04 0.02 0.093
+                                    }
+                                  }
+                                  physics Physics {
+                                  }
+                                }
+                                Transform {
+                                  translation -0.02 -0.035 0.154
+                                  rotation 0 1 0 1.5708
+                                  scale 0.001 0.001 0.001
+                                  children [
+                                    CadShape {
+                                      url [
+                                        "../protos/LEG SIMP.obj"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                              name "SecondLegFourthHinge"
+                              boundingObject Box {
+                                size 0.04 0.02 0.31
+                              }
+                              physics Physics {
+                              }
+                            }
+                          }
+                          DEF THIRDHINGE Shape {
+                            appearance PBRAppearance {
+                              baseColor 0 1 1
+                              metalness 0
+                            }
+                            geometry Cylinder {
+                              height 0.08
+                              radius 0.023
+                            }
+                          }
+                        ]
+                        name "FirstLegThirdHinge"
+                        boundingObject USE THIRDHINGE
+                        physics Physics {
+                        }
+                      }
+                    }
+                    DEF ThirdSegment Shape {
+                      appearance PBRAppearance {
+                        metalness 0
+                      }
+                      geometry Box {
+                        size 0.122 0.0299 0.0289
+                      }
+                    }
+                  ]
+                  name "SecondLegSecondHinge"
+                  boundingObject USE ThirdSegment
+                  physics Physics {
+                  }
+                }
+              }
+            ]
+            name "SecondLegFirstHinge"
+            boundingObject DEF FirstJoint Shape {
+              appearance PBRAppearance {
+                baseColor 0 1 1
+                metalness 0
+              }
+              geometry Box {
+                size 0.088 0.037 0.037
+              }
+            }
+            physics Physics {
+            }
+          }
+        }
+      ]
+      name "SecondLeg"
+      boundingObject USE FIRST_BLOCK
+      physics Physics {
+      }
+    }
+    DEF LEG3 Solid {
+      translation 0.151903 0.032 0.0717
+      rotation 0 -1 0 0.2617996938995747
+      children [
+        DEF FIRST_BLOCK Shape {
+          appearance PBRAppearance {
+            metalness 0
+          }
+          geometry Box {
+            size 0.065 0.0475 0.029
+          }
+        }
+        HingeJoint {
+          jointParameters HingeJointParameters {
+            axis 0 1 0
+            anchor 0.018 0 0
+            minStop -2
+            maxStop 2
+          }
+          device [
+            PositionSensor {
+              name "leg3_joint_sensor"
+            }
+            RotationalMotor {
+              name "leg3_joint_motor"
+              minPosition -2
+              maxPosition 2
+            }
+          ]
+          endPoint Solid {
+            translation 0.05800004993813192 -9.097916145582668e-06 -6.664496021149477e-08
+            rotation -2.795716800579119e-05 0.648235526263966 -0.7614398871268013 2.5374013014119528e-06
+            children [
+              Shape {
+                appearance PBRAppearance {
+                  baseColor 0 1 1
+                  metalness 0
+                }
+                geometry Box {
+                  size 0.088 0.037 0.037
+                }
+              }
+              HingeJoint {
+                jointParameters HingeJointParameters {
+                  axis 0 0 1
+                  anchor 0.035 0 0
+                  minStop -3
+                  maxStop 3
+                }
+                device [
+                  RotationalMotor {
+                    name "leg3_joint2_motor"
+                    minPosition -3
+                    maxPosition 3
+                  }
+                  PositionSensor {
+                    name "leg3_joint2_sensor"
+                  }
+                ]
+                endPoint Solid {
+                  translation 0.08543700000014356 5.740816670941201e-05 -1.0160634942060934e-05
+                  rotation 0.053561656257844516 0.043830498333876505 -0.9976021433390772 3.9257623166261635e-05
+                  children [
+                    HingeJoint {
+                      jointParameters HingeJointParameters {
+                        minStop -2
+                        maxStop 2
+                      }
+                      device [
+                        PositionSensor {
+                          name "leg3_joint3_sensor"
+                        }
+                        RotationalMotor {
+                          name "leg3_joint3_motor"
+                          minPosition -2
+                          maxPosition 2
+                        }
+                      ]
+                      endPoint Solid {
+                        translation 0.0899999999999421 -2.766672505224266e-16 -1.1215799999999914e-07
+                        rotation 0.5773499354722723 -0.5773499366242153 -0.5773509354718133 2.094395306027404
+                        children [
+                          HingeJoint {
+                            jointParameters HingeJointParameters {
+                              axis 0 1 0
+                              anchor 0 0.13 -0.04
+                              minStop -3
+                              maxStop 3
+                            }
+                            device [
+                              PositionSensor {
+                                name "leg3_joint4_sensor"
+                              }
+                              RotationalMotor {
+                                name "leg3_joint4_motor"
+                                minPosition -3
+                                maxPosition 3
+                              }
+                            ]
+                            endPoint Solid {
+                              translation 1.6799402147160691e-10 -3.599498477058205e-10 -0.1900000000000015
+                              rotation 0 1 0 0
+                              children [
+                                DEF FSR_LEG_3 TouchSensor {
+                                  translation 0 0 -0.11
+                                  name "fsr_leg_3"
+                                  boundingObject Box {
+                                    size 0.04 0.02 0.093
+                                  }
+                                  physics Physics {
+                                  }
+                                }
+                                Transform {
+                                  translation -0.0199994 -0.035 0.154
+                                  rotation 0 1 0 1.5708
+                                  scale 0.001 0.001 0.001
+                                  children [
+                                    CadShape {
+                                      url [
+                                        "../protos/LEG SIMP.obj"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                              name "ThirdLegFourthHinge"
+                              boundingObject Box {
+                                size 0.04 0.02 0.31
+                              }
+                              physics Physics {
+                              }
+                            }
+                          }
+                          DEF THIRDHINGE Shape {
+                            appearance PBRAppearance {
+                              baseColor 0 1 1
+                              metalness 0
+                            }
+                            geometry Cylinder {
+                              height 0.08
+                              radius 0.023
+                            }
+                          }
+                        ]
+                        name "ThirdLegThirdHinge"
+                        boundingObject USE THIRDHINGE
+                        physics Physics {
+                        }
+                      }
+                    }
+                    DEF ThirdSegment Shape {
+                      appearance PBRAppearance {
+                        metalness 0
+                      }
+                      geometry Box {
+                        size 0.122 0.0299 0.0289
+                      }
+                    }
+                  ]
+                  name "ThirdLegSecondHinge"
+                  boundingObject USE ThirdSegment
+                  physics Physics {
+                  }
+                }
+              }
+            ]
+            name "ThirdLegFirstHinge"
+            boundingObject DEF FirstJoint Shape {
+              appearance PBRAppearance {
+                baseColor 0 1 1
+                metalness 0
+              }
+              geometry Box {
+                size 0.088 0.037 0.037
+              }
+            }
+            physics Physics {
+            }
+          }
+        }
+      ]
+      name "ThirdLeg"
+      boundingObject USE FIRST_BLOCK
+      physics Physics {
+      }
+    }
+    DEF LEG4 Solid {
+      translation 0.0829124 0.032 0.177066
+      rotation 0 -1 0 0.9163003061004252
+      children [
+        DEF FIRST_BLOCK Shape {
+          appearance PBRAppearance {
+            metalness 0
+          }
+          geometry Box {
+            size 0.065 0.0475 0.029
+          }
+        }
+        HingeJoint {
+          jointParameters HingeJointParameters {
+            axis 0 1 0
+            anchor 0.018 0 0
+            minStop -2
+            maxStop 2
+          }
+          device [
+            PositionSensor {
+              name "leg4_joint_sensor"
+            }
+            RotationalMotor {
+              name "leg4_joint_motor"
+              minPosition -2
+              maxPosition 2
+            }
+          ]
+          endPoint Solid {
+            translation 0.05800004993813253 -9.097916145583332e-06 -6.708393066327985e-08
+            rotation -2.7842048843881344e-05 0.6520322886628602 -0.7581911986866459 2.54386870060858e-06
+            children [
+              Shape {
+                appearance PBRAppearance {
+                  baseColor 0 1 1
+                  metalness 0
+                }
+                geometry Box {
+                  size 0.088 0.037 0.037
+                }
+              }
+              HingeJoint {
+                jointParameters HingeJointParameters {
+                  axis 0 0 1
+                  anchor 0.035 0 0
+                  minStop -2
+                  maxStop 2
+                }
+                device [
+                  RotationalMotor {
+                    name "leg4_joint2_motor"
+                    minPosition -2
+                    maxPosition 2
+                  }
+                  PositionSensor {
+                    name "leg4_joint2_sensor"
+                  }
+                ]
+                endPoint Solid {
+                  translation 0.08543700000017926 5.7408134968975886e-05 -1.0160634942060618e-05
+                  rotation 0.05355964823545946 0.043828855103716806 -0.9976023233439221 3.925913896881145e-05
+                  children [
+                    HingeJoint {
+                      jointParameters HingeJointParameters {
+                        minStop -3
+                        maxStop 3
+                      }
+                      device [
+                        PositionSensor {
+                          name "leg4_joint3_sensor"
+                        }
+                        RotationalMotor {
+                          name "leg4_joint3_motor"
+                          minPosition -3
+                          maxPosition 3
+                        }
+                      ]
+                      endPoint Solid {
+                        translation 0.08999999999994107 -6.543893273028965e-16 -1.1215799999999577e-07
+                        rotation 0.57734993482412 -0.5773499379204746 -0.5773509348237071 2.0943953040829806
+                        children [
+                          HingeJoint {
+                            jointParameters HingeJointParameters {
+                              axis 0 1 0
+                              anchor 0 0.13 -0.04
+                              minStop -3
+                              maxStop 3
+                            }
+                            device [
+                              PositionSensor {
+                                name "leg4_joint4_sensor"
+                              }
+                              RotationalMotor {
+                                name "leg4_joint4_motor"
+                                minPosition -3
+                                maxPosition 3
+                              }
+                            ]
+                            endPoint Solid {
+                              translation 5.926668530942258e-10 -3.5994141001083335e-10 -0.19000000000000203
+                              rotation 0 1 0 0
+                              children [
+                                DEF FSR_LEG_4 TouchSensor {
+                                  translation 0 0 -0.11
+                                  name "fsr_leg_4"
+                                  boundingObject Box {
+                                    size 0.04 0.02 0.093
+                                  }
+                                  physics Physics {
+                                  }
+                                }
+                                Transform {
+                                  translation -0.0199994 -0.035 0.154
+                                  rotation 0 1 0 1.5708
+                                  scale 0.001 0.001 0.001
+                                  children [
+                                    CadShape {
+                                      url [
+                                        "../protos/LEG SIMP.obj"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                              name "FourthLegFourthHinge"
+                              boundingObject Box {
+                                size 0.04 0.02 0.31
+                              }
+                              physics Physics {
+                              }
+                            }
+                          }
+                          DEF THIRDHINGE Shape {
+                            appearance PBRAppearance {
+                              baseColor 0 1 1
+                              metalness 0
+                            }
+                            geometry Cylinder {
+                              height 0.08
+                              radius 0.023
+                            }
+                          }
+                        ]
+                        name "FourthLegThirdHinge"
+                        boundingObject USE THIRDHINGE
+                        physics Physics {
+                        }
+                      }
+                    }
+                    DEF ThirdSegment Shape {
+                      appearance PBRAppearance {
+                        metalness 0
+                      }
+                      geometry Box {
+                        size 0.122 0.0299 0.0289
+                      }
+                    }
+                  ]
+                  name "FourthLegSecondHinge"
+                  boundingObject USE ThirdSegment
+                  physics Physics {
+                  }
+                }
+              }
+            ]
+            name "FourthLegFirstHinge"
+            boundingObject DEF FirstJoint Shape {
+              appearance PBRAppearance {
+                baseColor 0 1 1
+                metalness 0
+              }
+              geometry Box {
+                size 0.088 0.037 0.037
+              }
+            }
+            physics Physics {
+            }
+          }
+        }
+      ]
+      name "FourthLeg"
+      boundingObject USE FIRST_BLOCK
+      physics Physics {
+      }
+    }
+    DEF LEG5 Solid {
+      translation -0.0912123 0.032 0.177067
+      rotation 0 -1 0 2.2253003061004253
+      children [
+        DEF FIRST_BLOCK Shape {
+          appearance PBRAppearance {
+            metalness 0
+          }
+          geometry Box {
+            size 0.065 0.0475 0.029
+          }
+        }
+        HingeJoint {
+          jointParameters HingeJointParameters {
+            axis 0 1 0
+            anchor 0.018 0 0
+            minStop -2
+            maxStop 2
+          }
+          device [
+            PositionSensor {
+              name "leg5_joint_sensor"
+            }
+            RotationalMotor {
+              name "leg5_joint_motor"
+              minPosition -2
+              maxPosition 2
+            }
+          ]
+          endPoint Solid {
+            translation 0.058000049938128934 -9.097916145582065e-06 -6.645737747265623e-08
+            rotation -2.789406500018159e-05 0.6501922365669968 -0.7597697379666604 2.555364502695498e-06
+            children [
+              Shape {
+                appearance PBRAppearance {
+                  baseColor 0 1 1
+                  metalness 0
+                }
+                geometry Box {
+                  size 0.088 0.037 0.037
+                }
+              }
+              HingeJoint {
+                jointParameters HingeJointParameters {
+                  axis 0 0 1
+                  anchor 0.035 0 0
+                  minStop -3
+                  maxStop 3
+                }
+                device [
+                  RotationalMotor {
+                    name "leg5_joint2_motor"
+                    minPosition -3
+                    maxPosition 3
+                  }
+                  PositionSensor {
+                    name "leg5_joint2_sensor"
+                  }
+                ]
+                endPoint Solid {
+                  translation 0.08543700000017511 5.7408141519058736e-05 -1.0160634942061205e-05
+                  rotation 0.05356156698781382 0.04383042526021894 -0.9976021513425672 3.925967061703623e-05
+                  children [
+                    HingeJoint {
+                      jointParameters HingeJointParameters {
+                        minStop -2
+                        maxStop 2
+                      }
+                      device [
+                        PositionSensor {
+                          name "leg5_joint3_sensor"
+                        }
+                        RotationalMotor {
+                          name "leg5_joint3_motor"
+                          minPosition -2
+                          maxPosition 2
+                        }
+                      ]
+                      endPoint Solid {
+                        translation 0.08999999999994573 2.3056375355231053e-17 -1.1215799999999987e-07
+                        rotation 0.5773499359865492 -0.5773499355956432 -0.5773509359861075 2.094395307570305
+                        children [
+                          HingeJoint {
+                            jointParameters HingeJointParameters {
+                              axis 0 1 0
+                              anchor 0 0.13 -0.04
+                              minStop -3
+                              maxStop 3
+                            }
+                            device [
+                              PositionSensor {
+                                name "leg5_joint4_sensor"
+                              }
+                              RotationalMotor {
+                                name "leg5_joint4_motor"
+                                minPosition -3
+                                maxPosition 3
+                              }
+                            ]
+                            endPoint Solid {
+                              translation 7.302849644452714e-10 -3.5994657254789786e-10 -0.19000000000000253
+                              rotation 0 1 0 0
+                              children [
+                                DEF FSR_LEG_5 TouchSensor {
+                                  translation 0 0 -0.11
+                                  name "fsr_leg_5"
+                                  boundingObject Box {
+                                    size 0.04 0.02 0.093
+                                  }
+                                  physics Physics {
+                                  }
+                                }
+                                Transform {
+                                  translation -0.0199994 -0.035 0.154
+                                  rotation 0 1 0 1.5708
+                                  scale 0.001 0.001 0.001
+                                  children [
+                                    CadShape {
+                                      url [
+                                        "../protos/LEG SIMP.obj"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                              name "FifthLegFourthHinge"
+                              boundingObject Box {
+                                size 0.04 0.02 0.31
+                              }
+                              physics Physics {
+                              }
+                            }
+                          }
+                          DEF THIRDHINGE Shape {
+                            appearance PBRAppearance {
+                              baseColor 0 1 1
+                              metalness 0
+                            }
+                            geometry Cylinder {
+                              height 0.08
+                              radius 0.023
+                            }
+                          }
+                        ]
+                        name "FifthLegThirdHinge"
+                        boundingObject USE THIRDHINGE
+                        physics Physics {
+                        }
+                      }
+                    }
+                    DEF ThirdSegment Shape {
+                      appearance PBRAppearance {
+                        metalness 0
+                      }
+                      geometry Box {
+                        size 0.122 0.0299 0.0289
+                      }
+                    }
+                  ]
+                  name "FifthLegSecondHinge"
+                  boundingObject USE ThirdSegment
+                  physics Physics {
+                  }
+                }
+              }
+            ]
+            name "FifthLegFirstHinge"
+            boundingObject DEF FirstJoint Shape {
+              appearance PBRAppearance {
+                baseColor 0 1 1
+                metalness 0
+              }
+              geometry Box {
+                size 0.088 0.037 0.037
+              }
+            }
+            physics Physics {
+            }
+          }
+        }
+      ]
+      name "FifthLeg"
+      boundingObject USE FIRST_BLOCK
+      physics Physics {
+      }
+    }
+    DEF LEG6 Solid {
+      translation -0.162058 0.032 0.072278
+      rotation 0 -1 0 2.8797996938995745
+      children [
+        DEF FIRST_BLOCK Shape {
+          appearance PBRAppearance {
+            metalness 0
+          }
+          geometry Box {
+            size 0.065 0.0475 0.029
+          }
+        }
+        HingeJoint {
+          jointParameters HingeJointParameters {
+            axis 0 1 0
+            anchor 0.018 0 0
+            minStop -2
+            maxStop 2
+          }
+          device [
+            PositionSensor {
+              name "leg6_joint_sensor"
+            }
+            RotationalMotor {
+              name "leg6_joint_motor"
+              minPosition -2
+              maxPosition 2
+            }
+          ]
+          endPoint Solid {
+            translation 0.05800004993813132 -9.097916145582892e-06 -6.717081397177027e-08
+            rotation -2.785729187432841e-05 0.6515754191117541 -0.7585838598555293 2.56680881978702e-06
+            children [
+              Shape {
+                appearance PBRAppearance {
+                  baseColor 0 1 1
+                  metalness 0
+                }
+                geometry Box {
+                  size 0.088 0.037 0.037
+                }
+              }
+              HingeJoint {
+                jointParameters HingeJointParameters {
+                  axis 0 0 1
+                  anchor 0.035 0 0
+                  minStop -3
+                  maxStop 3
+                }
+                device [
+                  RotationalMotor {
+                    name "leg6_joint2_motor"
+                    minPosition -3
+                    maxPosition 3
+                  }
+                  PositionSensor {
+                    name "leg6_joint2_sensor"
+                  }
+                ]
+                endPoint Solid {
+                  translation 0.08543700000030095 5.7408028661918437e-05 -1.0160634942061205e-05
+                  rotation 0.0535573569566024 0.04382698001342635 -0.99760252873513 3.926089224950844e-05
+                  children [
+                    HingeJoint {
+                      jointParameters HingeJointParameters {
+                        minStop -2
+                        maxStop 2
+                      }
+                      device [
+                        PositionSensor {
+                          name "leg6_joint3_sensor"
+                        }
+                        RotationalMotor {
+                          name "leg6_joint3_motor"
+                          minPosition -2
+                          maxPosition 2
+                        }
+                      ]
+                      endPoint Solid {
+                        translation 0.08999999999994815 -8.667749807296115e-16 -1.1215800000000097e-07
+                        rotation 0.577349934459696 -0.5773499386493355 -0.577350934459271 2.094395302989737
+                        children [
+                          HingeJoint {
+                            jointParameters HingeJointParameters {
+                              axis 0 1 0
+                              anchor 0 0.13 -0.04
+                              minStop -3
+                              maxStop 3
+                            }
+                            device [
+                              PositionSensor {
+                                name "leg6_joint4_sensor"
+                              }
+                              RotationalMotor {
+                                name "leg6_joint4_motor"
+                                minPosition -3
+                                maxPosition 3
+                              }
+                            ]
+                            endPoint Solid {
+                              translation 4.697565565703332e-10 -3.599452125246927e-10 -0.19000000000000622
+                              rotation 0 1 0 0
+                              children [
+                                DEF FSR_LEG_6 TouchSensor {
+                                  translation 0 0 -0.11
+                                  name "fsr_leg_6"
+                                  boundingObject Box {
+                                    size 0.04 0.02 0.093
+                                  }
+                                  physics Physics {
+                                  }
+                                }
+                                Transform {
+                                  translation -0.0199994 -0.035 0.154
+                                  rotation 0 1 0 1.5708
+                                  scale 0.001 0.001 0.001
+                                  children [
+                                    CadShape {
+                                      url [
+                                        "../protos/LEG SIMP.obj"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                              name "SixthLegFourthHinge"
+                              boundingObject Box {
+                                size 0.04 0.02 0.31
+                              }
+                              physics Physics {
+                              }
+                            }
+                          }
+                          DEF THIRDHINGE Shape {
+                            appearance PBRAppearance {
+                              baseColor 0 1 1
+                              metalness 0
+                            }
+                            geometry Cylinder {
+                              height 0.08
+                              radius 0.023
+                            }
+                          }
+                        ]
+                        name "SixthLegThirdHinge"
+                        boundingObject USE THIRDHINGE
+                        physics Physics {
+                        }
+                      }
+                    }
+                    DEF ThirdSegment Shape {
+                      appearance PBRAppearance {
+                        metalness 0
+                      }
+                      geometry Box {
+                        size 0.122 0.0299 0.0289
+                      }
+                    }
+                  ]
+                  name "SixthLegSecondHinge"
+                  boundingObject USE ThirdSegment
+                  physics Physics {
+                  }
+                }
+              }
+            ]
+            name "SixthLegFirstHinge"
+            boundingObject DEF FirstJoint Shape {
+              appearance PBRAppearance {
+                baseColor 0 1 1
+                metalness 0
+              }
+              geometry Box {
+                size 0.088 0.037 0.037
+              }
+            }
+            physics Physics {
+            }
+          }
+        }
+      ]
+      name "SixthLeg"
+      boundingObject USE FIRST_BLOCK
+      physics Physics {
+      }
+    }
+    DEF LEG7 Solid {
+      translation -0.157759 0.031 -0.059
+      rotation 0 -1 0 -2.8797996938995745
+      children [
+        DEF FIRST_BLOCK Shape {
+          appearance PBRAppearance {
+            metalness 0
+          }
+          geometry Box {
+            size 0.065 0.0475 0.029
+          }
+        }
+        HingeJoint {
+          jointParameters HingeJointParameters {
+            axis 0 1 0
+            anchor 0.018 0 0
+            minStop -2
+            maxStop 2
+          }
+          device [
+            PositionSensor {
+              name "leg7_joint_sensor"
+            }
+            RotationalMotor {
+              name "leg7_joint_motor"
+              minPosition -2
+              maxPosition 2
+            }
+          ]
+          endPoint Solid {
+            translation 0.05800004993812978 -9.09791614558234e-06 -6.654284388611653e-08
+            rotation -2.7923985795087325e-05 0.6492646314764617 -0.7605625796303584 2.5492747001738938e-06
+            children [
+              Shape {
+                appearance PBRAppearance {
+                  baseColor 0 1 1
+                  metalness 0
+                }
+                geometry Box {
+                  size 0.088 0.037 0.037
+                }
+              }
+              HingeJoint {
+                jointParameters HingeJointParameters {
+                  axis 0 0 1
+                  anchor 0.035 0 0
+                  minStop -3
+                  maxStop 3
+                }
+                device [
+                  RotationalMotor {
+                    name "leg7_joint2_motor"
+                    minPosition -3
+                    maxPosition 3
+                  }
+                  PositionSensor {
+                    name "leg7_joint2_sensor"
+                  }
+                ]
+                endPoint Solid {
+                  translation 0.08543700000014401 5.74081667322722e-05 -1.0160634942060845e-05
+                  rotation 0.05356035847471688 0.04382943633385276 -0.9976022596760277 3.9257000991557104e-05
+                  children [
+                    HingeJoint {
+                      jointParameters HingeJointParameters {
+                        minStop -2
+                        maxStop 2
+                      }
+                      device [
+                        PositionSensor {
+                          name "leg7_joint3_sensor"
+                        }
+                        RotationalMotor {
+                          name "leg7_joint3_motor"
+                          minPosition -2
+                          maxPosition 2
+                        }
+                      ]
+                      endPoint Solid {
+                        translation 0.08999999999993899 2.796384873372034e-16 -1.1215799999999549e-07
+                        rotation 0.5773499364268105 -0.5773499347151161 -0.5773509364263723 2.0943953088911336
+                        children [
+                          HingeJoint {
+                            jointParameters HingeJointParameters {
+                              axis 0 1 0
+                              anchor 0 0.13 -0.04
+                              minStop -3
+                              maxStop 3
+                            }
+                            device [
+                              PositionSensor {
+                                name "leg7_joint4_sensor"
+                              }
+                              RotationalMotor {
+                                name "leg7_joint4_motor"
+                                minPosition -3
+                                maxPosition 3
+                              }
+                            ]
+                            endPoint Solid {
+                              translation 6.69482566606483e-10 -3.5994460190202915e-10 -0.19000000000000458
+                              rotation 0 1 0 0
+                              children [
+                                DEF FSR_LEG_7 TouchSensor {
+                                  translation 0 0 -0.11
+                                  name "fsr_leg_7"
+                                  boundingObject Box {
+                                    size 0.04 0.02 0.093
+                                  }
+                                  physics Physics {
+                                  }
+                                }
+                                Transform {
+                                  translation -0.0199994 -0.035 0.154
+                                  rotation 0 1 0 1.5708
+                                  scale 0.001 0.001 0.001
+                                  children [
+                                    CadShape {
+                                      url [
+                                        "../protos/LEG SIMP.obj"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                              name "SeventhLegFourthHinge"
+                              boundingObject Box {
+                                size 0.04 0.02 0.31
+                              }
+                              physics Physics {
+                              }
+                            }
+                          }
+                          DEF THIRDHINGE Shape {
+                            appearance PBRAppearance {
+                              baseColor 0 1 1
+                              metalness 0
+                            }
+                            geometry Cylinder {
+                              height 0.08
+                              radius 0.023
+                            }
+                          }
+                        ]
+                        name "SeventhLegThirdHinge"
+                        boundingObject USE THIRDHINGE
+                        physics Physics {
+                        }
+                      }
+                    }
+                    DEF ThirdSegment Shape {
+                      appearance PBRAppearance {
+                        metalness 0
+                      }
+                      geometry Box {
+                        size 0.122 0.0299 0.0289
+                      }
+                    }
+                  ]
+                  name "SeventhLegSecondHinge"
+                  boundingObject USE ThirdSegment
+                  physics Physics {
+                  }
+                }
+              }
+            ]
+            name "SeventhLegFirstHinge"
+            boundingObject DEF FirstJoint Shape {
+              appearance PBRAppearance {
+                baseColor 0 1 1
+                metalness 0
+              }
+              geometry Box {
+                size 0.088 0.037 0.037
+              }
+            }
+            physics Physics {
+            }
+          }
+        }
+      ]
+      name "SeventhLeg"
+      boundingObject USE FIRST_BLOCK
+      physics Physics {
+      }
+    }
+    DEF LEG8 Solid {
+      translation -0.0927538 0.031 -0.162763
+      rotation 0 -1 0 -2.2252996938995744
+      children [
+        DEF FIRST_BLOCK Shape {
+          appearance PBRAppearance {
+            metalness 0
+          }
+          geometry Box {
+            size 0.065 0.0475 0.029
+          }
+        }
+        HingeJoint {
+          jointParameters HingeJointParameters {
+            axis 0 1 0
+            anchor 0.018 0 0
+            minStop -2
+            maxStop 2
+          }
+          device [
+            PositionSensor {
+              name "leg8_joint_sensor"
+            }
+            RotationalMotor {
+              name "leg8_joint_motor"
+              minPosition -2
+              maxPosition 2
+            }
+          ]
+          endPoint Solid {
+            translation 0.05800004993813419 -9.097916145583058e-06 -6.652682398716747e-08
+            rotation -2.792837502476757e-05 0.6491197013373057 -0.7606862773547141 2.540025204737657e-06
+            children [
+              Shape {
+                appearance PBRAppearance {
+                  baseColor 0 1 1
+                  metalness 0
+                }
+                geometry Box {
+                  size 0.088 0.037 0.037
+                }
+              }
+              HingeJoint {
+                jointParameters HingeJointParameters {
+                  axis 0 0 1
+                  anchor 0.035 0 0
+                  minStop -3
+                  maxStop 3
+                }
+                device [
+                  RotationalMotor {
+                    name "leg8_joint2_motor"
+                    minPosition -3
+                    maxPosition 3
+                  }
+                  PositionSensor {
+                    name "leg8_joint2_sensor"
+                  }
+                ]
+                endPoint Solid {
+                  translation 0.08543700000008854 5.74082155975781e-05 -1.0160634942061059e-05
+                  rotation 0.05356316422953666 0.04383173237846824 -0.9976020081547662 3.9257114114964095e-05
+                  children [
+                    HingeJoint {
+                      jointParameters HingeJointParameters {
+                        minStop -2
+                        maxStop 2
+                      }
+                      device [
+                        PositionSensor {
+                          name "leg8_joint3_sensor"
+                        }
+                        RotationalMotor {
+                          name "leg8_joint3_motor"
+                          minPosition -2
+                          maxPosition 2
+                        }
+                      ]
+                      endPoint Solid {
+                        translation 0.0899999999999401 4.434054027987222e-17 -1.1215799999999504e-07
+                        rotation 0.5773499360230683 -0.5773499355225965 -0.5773509360226351 2.0943953076798367
+                        children [
+                          HingeJoint {
+                            jointParameters HingeJointParameters {
+                              axis 0 1 0
+                              anchor 0 0.13 -0.04
+                              minStop -3
+                              maxStop 3
+                            }
+                            device [
+                              PositionSensor {
+                                name "leg8_joint4_sensor"
+                              }
+                              RotationalMotor {
+                                name "leg8_joint4_motor"
+                                minPosition -3
+                                maxPosition 3
+                              }
+                            ]
+                            endPoint Solid {
+                              translation 1.7222478998490942e-10 -3.599448794577853e-10 -0.19000000000000553
+                              rotation 0 1 0 0
+                              children [
+                                DEF FSR_LEG_8 TouchSensor {
+                                  translation 0 0 -0.11
+                                  name "fsr_leg_8"
+                                  boundingObject Box {
+                                    size 0.04 0.02 0.093
+                                  }
+                                  physics Physics {
+                                  }
+                                }
+                                Transform {
+                                  translation -0.0199994 -0.035 0.154
+                                  rotation 0 1 0 1.5708
+                                  scale 0.001 0.001 0.001
+                                  children [
+                                    CadShape {
+                                      url [
+                                        "../protos/LEG SIMP.obj"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                              name "EighthLegFourthHinge"
+                              boundingObject Box {
+                                size 0.04 0.02 0.31
+                              }
+                              physics Physics {
+                              }
+                            }
+                          }
+                          DEF THIRDHINGE Shape {
+                            appearance PBRAppearance {
+                              baseColor 0 1 1
+                              metalness 0
+                            }
+                            geometry Cylinder {
+                              height 0.08
+                              radius 0.023
+                            }
+                          }
+                        ]
+                        name "EighthLegThirdHinge"
+                        boundingObject USE THIRDHINGE
+                        physics Physics {
+                        }
+                      }
+                    }
+                    DEF ThirdSegment Shape {
+                      appearance PBRAppearance {
+                        metalness 0
+                      }
+                      geometry Box {
+                        size 0.122 0.0299 0.0289
+                      }
+                    }
+                  ]
+                  name "EighthLegSecondHinge"
+                  boundingObject USE ThirdSegment
+                  physics Physics {
+                  }
+                }
+              }
+            ]
+            name "EighthLegFirstHinge"
+            boundingObject DEF FirstJoint Shape {
+              appearance PBRAppearance {
+                baseColor 0 1 1
+                metalness 0
+              }
+              geometry Box {
+                size 0.088 0.037 0.037
+              }
+            }
+            physics Physics {
+            }
+          }
+        }
+      ]
+      name "EighthLeg"
+      boundingObject USE FIRST_BLOCK
+      physics Physics {
+      }
+    }
+    DEF BASIC_SPIDER_BODY Solid {
+      children [
+        Transform {
+          translation -0.185 0 -0.24
+          scale 0.001 0.001 0.001
+          children [
+            DEF BodyShape CadShape {
+              url [
+                "../protos/BODY SIMP.obj"
+              ]
+            }
+          ]
+        }
+      ]
+      boundingObject Group {
+        children [
+          DEF BasicBodyShapeBox Box {
+            size 0.3 0.01 0.35
+          }
+        ]
+      }
+      physics Physics {
+      }
+    }
+  ]
+  name "Spider Baby"
+  boundingObject USE BasicBodyShapeBox
+  physics Physics {
+  }
+  controller "spider_controller"
+}
+Robot {
+  children [
+    Emitter {
+      name "save_signal_emitter"
+      channel 1
+    }
+  ]
+  name "training"
+  controller "train"
+  supervisor TRUE
+}
